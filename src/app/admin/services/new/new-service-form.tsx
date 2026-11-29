@@ -122,7 +122,21 @@ export default function NewServiceForm({
       formData.set("service_category", custom);
     }
 
-    const result = await createService(formData);
+    let result;
+
+    try {
+      result = await createService(formData);
+    } catch (error) {
+      // Server action crashed — show the error instead of a blank page.
+      console.error("createService server action error:", error);
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to create the service. Please try again."
+      );
+      setLoading(false);
+      return;
+    }
 
     setLoading(false);
 
@@ -130,8 +144,6 @@ export default function NewServiceForm({
       setMessage(result.message);
       return;
     }
-
-    alert(result.message);
 
     router.push("/admin/services");
     router.refresh();
