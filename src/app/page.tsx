@@ -765,7 +765,11 @@ export default async function Home() {
             </div>
 
             {galleryItems.length > 0 ? (
-              <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div
+                role="region"
+                aria-label="Our operations photos"
+                className="regime-media-scroller mt-12"
+              >
                 {galleryItems.map((item) => (
                   <div
                     key={item.id}
@@ -781,7 +785,7 @@ export default async function Home() {
                         }
                         fill
                         quality={80}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, 640px"
                         className="object-cover"
                       />
                     </div>
@@ -795,12 +799,6 @@ export default async function Home() {
                 </p>
               </div>
             )}
-
-            <div className="mt-10 text-center">
-              <Link href="/gallery" className="regime-button-secondary">
-                View Full Gallery
-              </Link>
-            </div>
           </div>
         </section>
 

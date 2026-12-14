@@ -367,7 +367,7 @@ export default function CompanyMediaManager({
 
             {weighbridgeFile && (
               <p className="text-sm text-gray-600">
-                Selected: {weighbridgeFile.name}
+                Image selected.
               </p>
             )}
 
@@ -494,7 +494,7 @@ export default function CompanyMediaManager({
                 >
                   <img
                     src={URL.createObjectURL(file)}
-                    alt={file.name}
+                    alt="Selected image preview"
                     className="h-32 w-full object-cover"
                   />
 
@@ -509,10 +509,6 @@ export default function CompanyMediaManager({
                   </button>
 
                   <div className="p-3">
-                    <p className="truncate text-sm font-medium text-gray-700">
-                      {file.name}
-                    </p>
-
                     <p className="mt-1 text-xs text-gray-500">
                       {(file.size / 1024 / 1024).toFixed(2)} MB
                     </p>
@@ -586,7 +582,8 @@ export default function CompanyMediaManager({
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 max-h-[680px] overflow-y-auto rounded-xl border border-gray-200 p-1">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {media.map((item) => (
               <div
                 key={item.id}
@@ -617,12 +614,6 @@ export default function CompanyMediaManager({
                   <h3 className="mt-4 font-semibold text-gray-900">
                     {item.title || "Untitled Image"}
                   </h3>
-
-                  {item.description && (
-                    <p className="mt-2 line-clamp-2 text-sm text-gray-500">
-                      {item.description}
-                    </p>
-                  )}
 
                   <div className="mt-3">
                     <label
@@ -673,6 +664,7 @@ export default function CompanyMediaManager({
                 </div>
               </div>
             ))}
+            </div>
           </div>
         )}
       </div>

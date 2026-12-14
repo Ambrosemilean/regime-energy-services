@@ -709,6 +709,23 @@ a {
   transform: scale(1.035);
 }
 
+/* Vertical scrollable media column — operations gallery on the homepage */
+.regime-media-scroller {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 620px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  padding: 2px;
+}
+
+.regime-media-scroller > * {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
+
 /* Lemon green accent chip — used sparingly for indicators */
 .regime-accent-chip {
   display: inline-flex;

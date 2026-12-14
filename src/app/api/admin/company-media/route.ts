@@ -165,7 +165,7 @@ export async function POST(request: Request) {
         .from("company_media")
         .insert({
           image_url: imageUrl,
-          title: customTitle || file.name.replace(/\.[^/.]+$/, ""),
+          title: customTitle,
           alt_text:
             customAlt || customTitle || "Regime Energy Services",
           description: customDescription,

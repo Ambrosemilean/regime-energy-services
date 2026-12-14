@@ -1,0 +1,1 @@
+Update footer logo/heading, vertical operations scroller, remove gallery button and image filename labels

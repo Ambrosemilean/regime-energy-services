@@ -160,13 +160,13 @@ export default async function SiteFooter() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-white/5">
+              <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white">
                 <Image
                   src={logoUrl ?? "/logo.svg"}
                     alt={`${companyName} logo`}
                     fill
-                    sizes="36px"
-                    className="object-contain"
+                    sizes="44px"
+                    className="object-contain p-0.5"
                   />
               </span>
 
@@ -175,16 +175,6 @@ export default async function SiteFooter() {
               </p>
             </div>
 
-            {showHistoryLink && (
-              <Link
-                href="/company-history"
-                className="mt-3 inline-block text-sm font-semibold text-gray-300 hover:text-white"
-              >
-                Our History →
-              </Link>
-            )}
-
-            {/* Description stepped down below the Our History link */}
             <p className="mt-3 max-w-md text-sm leading-6 text-blue-100/80">
               {FOOTER_DESCRIPTION}
             </p>
@@ -220,6 +210,15 @@ export default async function SiteFooter() {
                   </Link>
                 </li>
               )}
+
+              <li>
+                <Link
+                  href="/gallery"
+                  className="text-blue-100/80 transition hover:text-white"
+                >
+                  Operations &amp; Gallery
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -362,7 +361,7 @@ export default async function SiteFooter() {
                 Contact Us
               </p>
 
-              <h2 className="regime-heading mt-2 text-xl text-white sm:text-2xl">
+              <h2 className="regime-heading mt-2 text-xl text-regime-green sm:text-2xl">
                 Let&apos;s Help With Your Energy Needs
               </h2>
 
