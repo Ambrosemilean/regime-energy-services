@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import SiteMobileMenu from "@/components/site-mobile-menu";
 import NavIconMenu from "@/components/nav-icon-menu";
 
@@ -40,7 +40,7 @@ type CompanyProfileSummary = {
 export const getActiveCompanyProfile = cache(
   async (): Promise<CompanyProfileSummary | null> => {
     try {
-      const supabase = await createClient();
+      const supabase = await createPublicClient();
 
       const { data: company } = await supabase
         .from("company_profile")

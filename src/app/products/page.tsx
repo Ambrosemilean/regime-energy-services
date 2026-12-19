@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
   title: "Our Products — Cylinders, Regulators & LPG Accessories",
   description:
@@ -36,7 +37,7 @@ type ProductsPageProps = {
 export default async function ProductsListPage({
   searchParams,
 }: ProductsPageProps) {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const params = await searchParams;
   const search = params.search?.trim() || "";

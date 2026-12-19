@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -18,7 +18,7 @@ export async function generateMetadata({
 }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const { data: category } = await supabase
     .from("product_categories")
@@ -61,12 +61,13 @@ type ProductCard = {
   }[];
 };
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export default async function ProductCategoryPage({
   params,
 }: CategoryPageProps) {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const [{ data: category }, { data: products }, { data: siblings }] =
     await Promise.all([

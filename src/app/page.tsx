@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import CompanySlideshow from "@/components/company-slideshow";
 import BranchWorldMap from "@/components/branch-world-map";
 import SiteHeader, {
@@ -50,14 +50,15 @@ type MediaRow = {
   is_active: boolean;
 };
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   // Cached per-request company profile (shared with SiteHeader/SiteFooter
   // and the WhatsApp link builders) — one DB round-trip instead of four.
   const cachedCompany = await getActiveCompanyProfile();
 
-  const [{ data: media }, { data: branches }, { data: settings }, orderHref] = await Promise.all([
+  const [{ data: media }, { data: branches }, { data: settings }, { data: aboutMilestone }, orderHref] = await Promise.all([
     supabase
       .from("company_media")
       .select(
@@ -79,6 +80,15 @@ export default async function Home() {
       .from("site_settings")
       .select("show_branch_map")
       .eq("is_active", true)
+      .limit(1)
+      .maybeSingle(),
+    // Milestone 01 image — used as the About module photo.
+    supabase
+      .from("company_history")
+      .select("image_url, alt_text")
+      .eq("is_active", true)
+      .order("display_order", { ascending: true })
+      .order("year", { ascending: true })
       .limit(1)
       .maybeSingle(),
     getCompanyWhatsAppLink(
@@ -204,12 +214,24 @@ export default async function Home() {
           <div className="mx-auto max-w-7xl">
             <div className="grid items-center gap-10 lg:grid-cols-2">
               <div className="regime-image overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
-                {mediaList.length > 0 ? (
+                {aboutMilestone?.image_url ? (
                   <div className="relative aspect-[4/3] w-full">
                     <Image
-                      src={
-                        weighbridgeMedia?.image_url ?? mediaList[0].image_url
+                      src={aboutMilestone.image_url}
+                      alt={
+                        aboutMilestone.alt_text ||
+                        "Regime Energy Services milestone"
                       }
+                      fill
+                      quality={85}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : mediaList.length > 0 ? (
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src={mediaList[0].image_url}
                       alt={
                         mediaList[0].alt_text ||
                         mediaList[0].title ||

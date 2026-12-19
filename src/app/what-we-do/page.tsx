@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import ScrollRow from "@/components/scroll-row";
 import { getActiveCompanyProfile } from "@/components/site-header";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
   title: "What We Do — LPG Products & Energy Services",
   description:
@@ -46,7 +47,7 @@ const SERVICE_CARD_ROTATION = [
 ] as const;
 
 export default async function WhatWeDoPage() {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   // One parallel batch for everything the page needs.
   const [{ data: categories }, { data: categoryImages }, { data: services }] =

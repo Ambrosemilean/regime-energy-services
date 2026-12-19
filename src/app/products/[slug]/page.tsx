@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import TrackedView from "@/components/analytics/tracked-view";
 import TrackedLink from "@/components/analytics/tracked-link";
 import { buildMetadata } from "@/lib/seo";
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const { data: product } = await supabase
     .from("products")
@@ -69,12 +69,13 @@ type ProductImage = {
   display_order: number | null;
 };
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export default async function ProductDetailsPage({
   params,
 }: ProductPageProps) {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   // Get active company WhatsApp number
   const { data: company } = await supabase

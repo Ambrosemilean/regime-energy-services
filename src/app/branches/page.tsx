@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
 import QuickActions from "@/components/whatsapp-actions";
 import BranchWorldMap from "@/components/branch-world-map";
@@ -10,6 +10,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import ScrollRow from "@/components/scroll-row";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
   title: "Our Branches — Gas Plants in Owerri",
   description:
@@ -18,7 +19,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function BranchesPage() {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const { data: branches, error } = await supabase
     .from("branches")

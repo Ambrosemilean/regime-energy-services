@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import ChatWidget from "@/components/chat/chat-widget";
 import AnalyticsTracker from "@/components/analytics/analytics-tracker";
 import { FloatingWhatsAppButton } from "@/components/whatsapp-actions";
@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 
   try {
-    const supabase = await createClient();
+    const supabase = await createPublicClient();
 
     const { data: settings } = await supabase
       .from("site_settings")
@@ -92,7 +92,7 @@ export default async function RootLayout({
   let showChatAssistant = true;
 
   try {
-    const supabase = await createClient();
+    const supabase = await createPublicClient();
 
     const { data: settings } = await supabase
       .from("site_settings")

@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { getActiveCompanyProfile } from "@/components/site-header";
 import { getCompanyWhatsAppLink } from "@/components/whatsapp-actions";
 import ContactForm from "@/components/contact-form";
@@ -86,7 +86,7 @@ export default async function SiteFooter() {
     const [company, settingsResult, whatsappLink, mainBranch] = await Promise.all([
       getActiveCompanyProfile(),
       (async () => {
-        const supabase = await createClient();
+        const supabase = await createPublicClient();
 
         const { data } = await supabase
           .from("site_settings")
@@ -105,7 +105,7 @@ export default async function SiteFooter() {
       // Main branch details as a fallback for contact info the company
       // profile may be missing (phone, email, address, WhatsApp).
       (async () => {
-        const supabase = await createClient();
+        const supabase = await createPublicClient();
 
         const { data } = await supabase
           .from("branches")

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import TrackedView from "@/components/analytics/tracked-view";
 import TrackedLink from "@/components/analytics/tracked-link";
 import { buildMetadata } from "@/lib/seo";
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const { data: service } = await supabase
     .from("services")
@@ -49,12 +49,13 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export default async function ServiceDetailsPage({
   params,
 }: ServicePageProps) {
   const { slug } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   // Get active company WhatsApp number
   const { data: company } = await supabase

@@ -709,21 +709,35 @@ a {
   transform: scale(1.035);
 }
 
-/* Vertical scrollable media column — operations gallery on the homepage */
+/* Horizontal scrollable media strip — operations gallery on the homepage */
 .regime-media-scroller {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1.25rem;
-  max-height: 620px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-snap-type: y proximity;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
   padding: 2px;
+  padding-bottom: 0.5rem;
 }
 
 .regime-media-scroller > * {
   scroll-snap-align: center;
-  flex-shrink: 0;
+  flex: 0 0 85%;
+  max-width: 480px;
+}
+
+@media (min-width: 640px) {
+  .regime-media-scroller > * {
+    flex-basis: 45%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .regime-media-scroller > * {
+    flex-basis: 31%;
+  }
 }
 
 /* Lemon green accent chip — used sparingly for indicators */

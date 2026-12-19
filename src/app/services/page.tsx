@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
   title: "Our Services — LPG Supply, Delivery & Repairs",
   description:
@@ -21,7 +22,7 @@ type ServicesPageProps = {
 export default async function ServicesListPage({
   searchParams,
 }: ServicesPageProps) {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const params = await searchParams;
   const search = params.search?.trim() || "";

@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import TrackedLink, { TrackedPageLink } from "@/components/analytics/tracked-link";
 
 /**
@@ -53,7 +53,7 @@ export function normalizeNigerianWhatsAppNumber(
  */
 const getCompanyWhatsAppNumber = cache(async (): Promise<string | null> => {
   try {
-    const supabase = await createClient();
+    const supabase = await createPublicClient();
 
     const { data: company } = await supabase
       .from("company_profile")

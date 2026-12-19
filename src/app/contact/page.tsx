@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import SiteHeader, {
   getActiveCompanyProfile,
 } from "@/components/site-header";
@@ -9,6 +9,7 @@ import ContactForm from "@/components/contact-form";
 import TrackedLink from "@/components/analytics/tracked-link";
 import { getCompanyWhatsAppLink } from "@/components/whatsapp-actions";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata: Metadata = {
   title: "Contact Us | Regime Energy Services",
   description:
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default async function ContactPage() {
   const cachedCompany = await getActiveCompanyProfile();
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const [{ data: branches }, whatsappHref] = await Promise.all([
     supabase

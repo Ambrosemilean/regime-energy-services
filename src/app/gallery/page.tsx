@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata: Metadata = {
   title: "Projects & Gallery | Regime Energy Services",
   description:
@@ -28,7 +29,7 @@ type MediaRow = {
  * manager), with a chip on each card.
  */
 export default async function GalleryPage() {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   const { data: media } = await supabase
     .from("company_media")

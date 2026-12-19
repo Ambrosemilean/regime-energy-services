@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import TrackedView from "@/components/analytics/tracked-view";
 import TrackedLink from "@/components/analytics/tracked-link";
 import { buildMetadata } from "@/lib/seo";
@@ -19,7 +19,7 @@ const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function getBranch(branchSlug: string) {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   let query = supabase.from("branches").select(`
       id,
@@ -78,6 +78,7 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export default async function BranchDetailsPage({
   params,
 }: BranchPageProps) {
