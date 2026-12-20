@@ -61,7 +61,7 @@ function buildProfileSections(profile: {
   sections.push({
     title: "Management",
     paragraphs: [
-      "Regime Gas Plant has a highly qualified management team headed by the Chairman, Chief (Dr.) Chika Emenike, and the Director, Lolo Prisca Emenike. In addition, the Managing Director, Mr. Michael Chigbogu Chukwuma (B.Tech/MSc/HSE), oversees the daily operations of all the branches.",
+      "Regime Gas Plant has a highly qualified management team headed by the Chairman, Chief (Dr.) Chika Emenike, and the Director, Lolo Prisca Emenike. In addition, the Managing Director, PhD. Michael Chigbogu Chukwuma (B.Tech/MSc/HSE), oversees the daily operations of all the branches.",
       "The management team also includes all the branch managers in each branch of the establishment.",
     ],
   });
@@ -248,63 +248,24 @@ export default async function CompanyHistoryPage() {
             />
           </div>
 
-          {/* Vision & Mission — icon cards with accent layers */}
-          <div className="mb-12 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                label: "Our Vision",
-                text: visionStatement,
-                icon: (
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                ),
-                circle: (
-                  <>
-                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.7" />
-                  </>
-                ),
-                accent: "from-blue-600 to-blue-400",
-                chip: "bg-blue-50 text-blue-700",
-              },
-              {
-                label: "Our Mission",
-                text: missionStatement,
-                icon: (
-                  <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                ),
-                circle: null,
-                accent: "from-red-600 to-orange-400",
-                chip: "bg-red-50 text-red-700",
-              },
-            ].map((card) => (
-              <div
-                key={card.label}
-                className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
-              >
-                <div
-                  className={`absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${card.accent} opacity-10 transition group-hover:scale-125`}
-                  aria-hidden="true"
-                />
-
-                <div
-                  className={`relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${card.accent} text-white shadow-md`}
-                >
+          {/* Vision — the mission module has been removed as requested. */}
+          <div className="mb-12 max-w-3xl">
+            <article className="relative overflow-hidden border border-slate-200 border-l-4 border-l-regime-blue bg-white p-6 shadow-sm sm:p-8">
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-regime-blue">
                   <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
-                    {card.icon}
-                    {card.circle}
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.7" />
                   </svg>
-                </div>
-
-                <p
-                  className={`mt-5 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest ${card.chip}`}
-                >
-                  {card.label}
-                </p>
-
-                <p className="mt-4 leading-7 text-gray-700">
-                  {card.text}
+                </span>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-regime-blue">
+                  Our Vision
                 </p>
               </div>
-            ))}
+              <p className="mt-5 leading-7 text-slate-700">
+                {visionStatement}
+              </p>
+            </article>
           </div>
 
           <div className="space-y-8">
