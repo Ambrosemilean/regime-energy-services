@@ -87,7 +87,7 @@ export default async function SiteHeader({
     : "Owerri, Imo State";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="sticky top-0 z-50 w-full">
       {/* Brand accent stripe — thin, always visible */}
       <div
         aria-hidden="true"
