@@ -139,7 +139,7 @@ export default async function Home() {
           <CompanySlideshow media={heroMedia}>
             <div className="max-w-3xl pb-16 pt-14 md:py-20">
               <span className="regime-accent-chip bg-white/95">
-                Since 2013 · Owerri, Imo State
+                Since 2015 · Owerri, Imo State
               </span>
 
               <h1 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
@@ -174,7 +174,7 @@ export default async function Home() {
           <section className="bg-regime-blue-dark px-4 py-20 text-white sm:px-6 md:py-28">
             <div className="mx-auto max-w-7xl">
               <span className="regime-accent-chip bg-white/95">
-                Since 2013 · Owerri, Imo State
+                Since 2015 · Owerri, Imo State
               </span>
 
               <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-tight sm:text-5xl md:text-6xl">
@@ -261,7 +261,7 @@ export default async function Home() {
 
                 <p className="regime-lead mt-4">
                   Regime Energy Services Limited has been active in the gas
-                  downstream industry <strong>since 2013</strong>, making LPG
+                  downstream industry <strong>since 2015</strong>, making LPG
                   more accessible through dependable distribution and supply —
                   serving households, commercial establishments and industry
                   with <strong>reliability, transparency, professionalism and
@@ -640,131 +640,103 @@ export default async function Home() {
         </section>
 
         {/* ---------------------------------------------------------- */}
+        {/* ---------------------------------------------------------- */}
         {/* 7. WHY CHOOSE US                                           */}
         {/* ---------------------------------------------------------- */}
         <section
           id="why-choose-us"
-          className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-16"
+          className="scroll-mt-24 bg-[#f7f8fa] px-4 py-14 sm:px-6 md:py-20"
         >
           <div className="mx-auto max-w-7xl">
-            <div className="text-center">
-              <p className="regime-eyebrow justify-center">Why Choose Us</p>
-
-              <h2 className="regime-heading text-3xl sm:text-4xl">
-                The Regime Difference
-              </h2>
-
-              <p className="regime-lead mx-auto mt-5 max-w-2xl">
+            <div className="grid gap-6 border-b border-slate-200 pb-8 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
+              <div>
+                <p className="regime-eyebrow">Why Choose Us</p>
+                <h2 className="regime-heading text-3xl sm:text-4xl">
+                  The Regime Difference
+                </h2>
+              </div>
+              <p className="regime-lead max-w-2xl md:justify-self-end">
                 Every cylinder, every delivery and every service call is
                 backed by experience, honest measurement and a safety culture
                 that never cuts corners.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[
                 {
                   title: "Industry Experience",
                   text:
-                    "Operating in the downstream LPG industry since 2013, with the know-how that comes from years of daily plant, delivery and customer work.",
+                    "Operating in the downstream LPG industry since 2015, with the know-how that comes from years of daily plant, delivery and customer work.",
                   icon: "🏅",
-                  chip: "regime-icon-navy",
-                  surface: "regime-card-navy",
                 },
                 {
                   title: "Reliable Products & Services",
                   text:
                     "Quality LPG products and dependable services, backed by honest measurement — you pay for exactly what your cylinder receives.",
                   icon: "⚖",
-                  chip: "regime-icon-green",
-                  surface: "regime-card-sky",
                 },
                 {
                   title: "Commitment to Safety",
                   text:
                     "Trained personnel, proper storage, careful transport and customer safety education at every step of the LPG journey.",
                   icon: "🛡",
-                  chip: "regime-icon-navy",
-                  surface: "regime-card-navy",
                 },
                 {
                   title: "Customer Support",
                   text:
                     "A responsive customer team reachable by phone, WhatsApp and our online safety assistant whenever you need help.",
                   icon: "💬",
-                  chip: "regime-icon-red",
-                  surface: "regime-card-red",
                 },
                 {
                   title: "Home & Hotel Delivery",
                   text:
                     "Doorstep delivery solutions for households, hotels and businesses — scheduled, secure and handled with care.",
                   icon: "🚚",
-                  chip: "regime-icon-gold",
-                  surface: "regime-card-gold",
                 },
                 {
                   title: "Professional Operations",
                   text:
                     "Own plants, haulage and weighing infrastructure operated to consistent professional standards.",
                   icon: "🏭",
-                  chip: "regime-icon-blue",
-                  surface: "regime-card-sky",
                 },
                 {
                   title: "Customer Satisfaction",
                   text:
                     "We stand behind every refill, delivery and service call — our reputation is built on customers who come back.",
                   icon: "🤝",
-                  chip: "regime-icon-teal",
-                  surface: "regime-card-grey",
                 },
                 {
                   title: "Coverage Across Imo State",
                   text:
                     "Branches in Owerri and service delivery reaching customers across Imo State, wherever you are.",
                   icon: "📍",
-                  chip: "regime-icon-blue",
-                  surface: "regime-card-sky",
                 },
-              ].map((item) => {
-                const isDark = item.surface.includes("navy");
-                return (
-                  <div key={item.title} className={`${item.surface} p-6`}>
+              ].map((item, index) => (
+                <article key={item.title} className="regime-reason-card">
+                  <div className="flex items-center justify-between gap-4">
                     <span
                       aria-hidden="true"
-                      className={`regime-icon-chip h-11 w-11 text-xl ${
-                        isDark
-                          ? "bg-white/15 text-white ring-1 ring-white/20"
-                          : item.chip
-                      }`}
+                      className="regime-reason-icon"
                     >
                       {item.icon}
                     </span>
-
-                    <h3
-                      className={`mt-5 font-bold ${
-                        isDark ? "text-white" : "text-regime-blue-dark"
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      className={`mt-2 text-sm leading-6 ${
-                        isDark ? "text-slate-100" : "text-gray-600"
-                      }`}
-                    >
-                      {item.text}
-                    </p>
+                    <span className="regime-reason-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                );
-              })}
+                  <h3 className="mt-6 text-base font-extrabold tracking-tight text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">
+                    {item.text}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- */}
         {/* 8. OUR OPERATIONS — real company imagery                   */}
         {/* ---------------------------------------------------------- */}
         <section
