@@ -9,7 +9,7 @@ export const revalidate = 60; // ISR: refresh public data every 60s without a fu
 export const metadata = buildMetadata({
   title: "About Us — Company Profile, History & Milestones",
   description:
-    "Company profile of Regime Energy Services Limited (Regime Gas Plant): incorporation, vision, mission, management, and the LPG sales and services that define us.",
+    "Company profile of Regime Energy Services Limited (Regime Gas Plant): incorporation, vision, management, and the LPG sales and services that define us.",
   path: "/company-history",
 });
 
@@ -28,7 +28,6 @@ function buildProfileSections(profile: {
   short_description: string | null;
   full_description: string | null;
   vision: string | null;
-  mission: string | null;
 }): ProfileSection[] {
   const sections: ProfileSection[] = [];
 
@@ -87,7 +86,7 @@ export default async function CompanyHistoryPage() {
     supabase
       .from("company_profile")
       .select(
-        "company_name, tagline, logo_url, short_description, full_description, vision, mission"
+        "company_name, tagline, logo_url, short_description, full_description, vision"
       )
       .eq("is_active", true)
       .limit(1)
@@ -111,7 +110,6 @@ export default async function CompanyHistoryPage() {
     short_description: string | null;
     full_description: string | null;
     vision: string | null;
-    mission: string | null;
   };
 
   const profile = (company ?? {
@@ -121,7 +119,6 @@ export default async function CompanyHistoryPage() {
     short_description: null,
     full_description: null,
     vision: null,
-    mission: null,
   }) as CompanyRow;
 
   const profileSections = buildProfileSections(profile);
@@ -129,10 +126,6 @@ export default async function CompanyHistoryPage() {
   const visionStatement =
     profile.vision?.trim() ||
     "To maintain global leadership position in the oil and gas industry with the provision of finest products and services.";
-
-  const missionStatement =
-    profile.mission?.trim() ||
-    "To provide high quality products and services in the oil and gas industry for the common good of our esteemed customers.";
 
   type MilestoneRow = {
     id: string;
