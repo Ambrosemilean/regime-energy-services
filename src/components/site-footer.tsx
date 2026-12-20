@@ -361,7 +361,7 @@ export default async function SiteFooter() {
                 Contact Us
               </p>
 
-              <h2 className="regime-heading mt-2 text-xl text-white sm:text-2xl">
+              <h2 className="regime-heading mt-2 text-xl !text-white sm:text-2xl">
                 Let&apos;s Help With Your Energy Needs
               </h2>
 
