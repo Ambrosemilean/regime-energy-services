@@ -251,8 +251,8 @@ export default function CompanyHistoryManager({
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div>
               <label htmlFor="history-year" className="mb-2 block text-sm font-semibold text-gray-700">Year *</label>
-              <input id="history-year" type="text" value={draft.year} onChange={(e) => setDraft({ ...draft, year: e.target.value })} required maxLength={30} placeholder="2013" className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50" />
-              <p className="mt-1.5 text-xs text-gray-500">A year or period, such as &ldquo;2013&rdquo; or &ldquo;2013&ndash;2015&rdquo;.</p>
+              <input id="history-year" type="text" value={draft.year} onChange={(e) => setDraft({ ...draft, year: e.target.value })} required maxLength={30} placeholder="2015" className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50" />
+              <p className="mt-1.5 text-xs text-gray-500">A year or period, such as &ldquo;2015&rdquo; or &ldquo;2015&ndash;2015&rdquo;.</p>
             </div>
 
             <div className="md:col-span-2">
