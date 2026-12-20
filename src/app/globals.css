@@ -645,6 +645,76 @@ a {
   color: var(--regime-teal);
 }
 
+/* Why Choose Us — restrained corporate feature cards */
+.regime-reason-card {
+  position: relative;
+  min-width: 0;
+  min-height: 15rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid var(--regime-blue);
+  background: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.regime-reason-card:nth-child(4n + 2) {
+  border-top-color: var(--regime-red);
+}
+
+.regime-reason-card:nth-child(4n + 3) {
+  border-top-color: #c49a45;
+}
+
+.regime-reason-card:hover {
+  transform: translateY(-3px);
+  border-right-color: #cbd5e1;
+  border-bottom-color: #cbd5e1;
+  border-left-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.regime-reason-icon {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbeafe;
+  background: #f1f6fc;
+  color: var(--regime-blue-dark);
+  font-size: 1.25rem;
+}
+
+.regime-reason-number {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .regime-reason-card {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regime-reason-card {
+    transition: none;
+  }
+
+  .regime-reason-card:hover {
+    transform: none;
+  }
+}
+
 /* Primary button */
 .regime-button-primary {
   display: inline-flex;
