@@ -14,7 +14,7 @@ import ContactForm from "@/components/contact-form";
  */
 
 const FOOTER_DESCRIPTION =
-  "A trusted downstream LPG company serving homes, businesses and industries with reliable gas supply, distribution, delivery and related energy services. Since 2015, committed to safety, integrity, quality service and customer satisfaction.";
+  "A trusted downstream LPG company serving homes, businesses and industries with reliable gas supply, distribution, delivery and related energy services. Incorporated in 2015 and operating since 2017, with a commitment to responsible service and customer support.";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
