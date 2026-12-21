@@ -138,10 +138,6 @@ export default async function Home() {
         {heroMedia.length > 0 ? (
           <CompanySlideshow media={heroMedia}>
             <div className="max-w-3xl pb-16 pt-14 md:py-20">
-              <span className="regime-accent-chip bg-white/95">
-                Since 2015 · Owerri, Imo State
-              </span>
-
               <h1 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
                 Reliable Energy. Safe Operations. Dependable Service.
               </h1>
@@ -173,10 +169,6 @@ export default async function Home() {
         ) : (
           <section className="bg-regime-blue-dark px-4 py-20 text-white sm:px-6 md:py-28">
             <div className="mx-auto max-w-7xl">
-              <span className="regime-accent-chip bg-white/95">
-                Since 2015 · Owerri, Imo State
-              </span>
-
               <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-tight sm:text-5xl md:text-6xl">
                 Reliable Energy. Safe Operations. Dependable Service.
               </h1>
