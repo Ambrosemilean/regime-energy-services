@@ -49,22 +49,6 @@ export default function CompanySlideshow({
 
   const currentImage = activeMedia[currentIndex];
 
-  function goToPrevious() {
-    setCurrentIndex((current) =>
-      current === 0
-        ? activeMedia.length - 1
-        : current - 1
-    );
-  }
-
-  function goToNext() {
-    setCurrentIndex((current) =>
-      current === activeMedia.length - 1
-        ? 0
-        : current + 1
-    );
-  }
-
   return (
     <section className="relative w-full overflow-hidden bg-gray-900 md:flex md:min-h-[min(650px,75vh)] md:items-center">
       {/* Main Image — absolute background layer so the hero can grow with
@@ -97,32 +81,8 @@ export default function CompanySlideshow({
         </div>
       )}
 
-      {/* Previous Button */}
-      {activeMedia.length > 1 && (
-        <button
-          type="button"
-          onClick={goToPrevious}
-          aria-label="Previous image"
-          className="absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl text-gray-900 shadow-lg transition hover:bg-white md:left-8"
-        >
-          ‹
-        </button>
-      )}
-
-      {/* Next Button */}
-      {activeMedia.length > 1 && (
-        <button
-          type="button"
-          onClick={goToNext}
-          aria-label="Next image"
-          className="absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl text-gray-900 shadow-lg transition hover:bg-white md:right-8"
-        >
-          ›
-        </button>
-      )}
-
-      {/* Slide indicators are intentionally hidden (per requirements) —
-          automatic transitions and the prev/next arrows remain active. */}
+      {/* Slide indicators and manual navigation controls are hidden.
+          Slides continue to transition automatically. */}
     </section>
   );
 }
