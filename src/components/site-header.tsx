@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 import SiteMobileMenu from "@/components/site-mobile-menu";
 import NavIconMenu from "@/components/nav-icon-menu";
+import CompanyLogo from "@/components/company-logo";
 
 type CompanyProfileSummary = {
   company_name: string | null;
@@ -134,19 +134,7 @@ export default async function SiteHeader({
             className="group flex min-w-0 items-center gap-3"
             aria-label={`${companyName} home`}
           >
-            {logoUrl ? (
-              <span className="relative block h-12 w-16 shrink-0 overflow-hidden bg-white sm:h-14 sm:w-20">
-                <Image
-                  src={logoUrl}
-                  alt={`${companyName} logo`}
-                  fill
-                  sizes="80px"
-                  priority
-                  unoptimized
-                  className="object-contain"
-                />
-              </span>
-            ) : null}
+            <CompanyLogo alt={`${companyName} logo`} />
 
             <span className="min-w-0">
               <span className="block truncate text-sm font-extrabold tracking-tight text-blue-900 sm:text-lg">
