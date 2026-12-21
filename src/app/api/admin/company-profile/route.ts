@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 const ADMIN_ROLES = [
@@ -107,6 +108,8 @@ export async function POST(request: Request) {
       );
     }
 
+    revalidatePath("/", "layout");
+
     return NextResponse.json({
       success: true,
       profile: data,
@@ -213,6 +216,8 @@ export async function PUT(request: Request) {
         { status: 500 }
       );
     }
+
+    revalidatePath("/", "layout");
 
     return NextResponse.json({
       success: true,
