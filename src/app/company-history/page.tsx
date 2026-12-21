@@ -7,7 +7,7 @@ import SiteFooter from "@/components/site-footer";
 
 export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
-  title: "About Us — Company Profile, History & Milestones",
+  title: "About Regime Energy Services — Company Profile & History",
   description:
     "Company profile of Regime Energy Services Limited (Regime Gas Plant): incorporation, vision, management, and the LPG sales and services that define us.",
   path: "/company-history",
@@ -43,8 +43,8 @@ function buildProfileSections(profile: {
     sections.push({
       title: "Company Profile",
       paragraphs: [
-        "Liquefied Petroleum Gas otherwise known as cooking gas is the cleanest form of fossil fuel and is therefore highly recommended by government for use in homes because of its very low carbon emission index.",
-        "In order to encourage its use among the vast population of Nigerians, especially those who are resident in the South East, Regime Energy Services Limited, owners of Regime Gas Plant, is making tremendous efforts at making sure cooking gas is easily affordable and accessible to the ever-growing and teeming population of urban dwellers.",
+        "Liquefied Petroleum Gas (LPG) is commonly used for cooking, heating and other applications. LPG generally consists of propane, butane or a mixture of both. It is flammable and must be stored, transported and used in accordance with appropriate safety requirements.",
+        "Regime Energy Services Limited supplies LPG products and related services to households, commercial customers and businesses, with operations and service coverage across Imo State.",
       ],
     });
   }
@@ -68,10 +68,10 @@ function buildProfileSections(profile: {
   sections.push({
     title: "Sales and Services",
     paragraphs: [
-      "We sell high quality gas (LPG) — the right type of gas prescribed by the DPR for domestic use, not the type made for industrial use such as propane, which is highly explosive. Our cooking gas is sold at the best possible price to all our customers. Additionally, we sell high quality cylinders and accessories approved by the Standards Organisation of Nigeria.",
-      "Our service-oriented and courteous staff give our customers friendly service. These staff are highly trained to serve our esteemed customers. In all our services, 100% metre accuracy is never compromised. We equally render “Home Delivery Service” and “Bulk Service Delivery” with our delivery van and bobtail truck, respectively.",
-      "Our highly trained staff have the capacity to efficiently service faulty cylinders and repair cookers and burners. This leaves beautiful smiles on the faces of our customers each time they visit.",
-      "Most of the explosions that have occurred in gas plants have been attributed to the refilling of locally made cylinders. Therefore, at Regime Gas Plant we do not sell or refill locally made cylinders because they are not approved by SON. We do this because the safety of our customers and staff alike is paramount to us.",
+      "We supply Liquefied Petroleum Gas (LPG), which may contain propane, butane or a mixture depending on the product supplied. LPG is suitable for a range of domestic and commercial applications when the correct equipment and safety procedures are used. We also offer cylinders and LPG accessories; customers should look for products that meet applicable Nigerian standards and certification requirements.",
+      "Our team supports customers with product enquiries, LPG supply and delivery requests. We also offer home and hotel delivery and bulk delivery options. Customers are encouraged to check the displayed quantity and request clarification whenever they have a question about a refill.",
+      "We provide enquiries and assistance relating to cooker, burner and LPG equipment repairs. Equipment should be inspected and repaired by appropriately qualified personnel; damaged or leaking cylinders must not be used.",
+      "Cylinder safety depends on compliance with applicable standards, sound condition and correct inspection and handling. Customers should use cylinders that meet the relevant Nigerian requirements and should not use damaged, corroded or leaking cylinders. We do not make blanket claims about a cylinder's origin; compliance should be verified from its markings and supporting documentation.",
       "All these sales and services are safely achieved in our spacious, safe and friendly service environment.",
     ],
   });
@@ -203,7 +203,7 @@ export default async function CompanyHistoryPage() {
           {[
             { value: "2015", label: "Incorporated" },
             { value: "2017", label: "Operations began" },
-            { value: "100%", label: "Metre accuracy" },
+            { value: "Imo State", label: "Service coverage" },
           ].map((stat) => (
             <div key={stat.label} className="text-center sm:text-left">
               <p className="bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-3xl font-extrabold text-transparent sm:text-4xl">
