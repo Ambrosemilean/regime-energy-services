@@ -139,29 +139,26 @@ export default async function Home() {
           <CompanySlideshow media={heroMedia}>
             <div className="max-w-3xl pb-16 pt-14 md:py-20">
               <h1 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
-                Reliable Energy. Safe Operations. Dependable Service.
+                Your Trusted Partner for LPG Supply and Energy Services.
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-                From LPG supply and distribution to gas delivery, equipment
-                support, logistics and industrial weighing services, Regime
-                Energy Services delivers dependable energy solutions across
-                Imo State.
+                Reliable LPG supply, cylinder products, home and hotel delivery, and practical energy support for households and businesses across Imo State.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
-                  href="/#what-we-do"
+                  href="/products"
                   className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-regime-blue px-7 py-3 font-bold text-white transition hover:bg-regime-blue-dark"
                 >
-                  Explore What We Do
+                  Explore Our Products
                 </Link>
 
                 <Link
-                  href="/#where-we-operate"
+                  href="/#contact"
                   className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/40 bg-white/10 px-7 py-3 font-bold text-white backdrop-blur transition hover:bg-white/20"
                 >
-                  Find a Branch
+                  Contact Our Team
                 </Link>
               </div>
             </div>
@@ -200,173 +197,15 @@ export default async function Home() {
         )}
 
         {/* ---------------------------------------------------------- */}
-        {/* 2. ABOUT REGIME — immediately after the hero               */}
-        {/* ---------------------------------------------------------- */}
-        <section id="about" className="bg-gray-50 px-4 py-12 sm:px-6 md:py-16">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid items-center gap-10 lg:grid-cols-2">
-              <div className="regime-image overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
-                {aboutMilestone?.image_url ? (
-                  <div className="relative aspect-[4/3] w-full">
-                    <Image
-                      src={aboutMilestone.image_url}
-                      alt={
-                        aboutMilestone.alt_text ||
-                        "Regime Energy Services milestone"
-                      }
-                      fill
-                      quality={85}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ) : mediaList.length > 0 ? (
-                  <div className="relative aspect-[4/3] w-full">
-                    <Image
-                      src={mediaList[0].image_url}
-                      alt={
-                        mediaList[0].alt_text ||
-                        mediaList[0].title ||
-                        "Regime Energy Services operations"
-                      }
-                      fill
-                      quality={85}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex aspect-[4/3] w-full items-center justify-center bg-regime-blue/5">
-                    <p className="text-lg font-bold text-regime-blue">
-                      Regime Energy Services
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <p className="regime-eyebrow">About Regime</p>
-
-                <h2 className="regime-heading text-3xl sm:text-4xl">
-                  An Established Downstream LPG Business
-                </h2>
-
-                <p className="regime-lead mt-4">
-                  Regime Energy Services Limited has been active in the gas
-                  downstream industry <strong>since 2015</strong>, making LPG
-                  more accessible through dependable distribution and supply —
-                  serving households, commercial establishments and industry
-                  with <strong>reliability, transparency, professionalism and
-                  safety</strong>.
-                </p>
-
-                <ul className="mt-7 space-y-4">
-                  {[
-                    "Accurately measured LPG refills",
-                    "Safe handling, storage and transport",
-                    "Home and hotel delivery across Imo State",
-                    "Easy ordering and delivery on WhatsApp",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-regime-green/15 text-[11px] font-bold text-regime-green-dark"
-                      >
-                        ✓
-                      </span>
-
-                      <span className="text-sm font-medium text-gray-800">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-9">
-                  <Link
-                    href="/company-history"
-                    className="regime-button-primary"
-                  >
-                    Read More
-                  </Link>
-                </div>
-              </div>
-            </div>
+        {/* Quick trust and navigation strip */}
+        <section aria-label="Regime at a glance" className="border-b border-slate-200 bg-white px-4 py-5 sm:px-6">
+          <div className="mx-auto grid max-w-7xl gap-3 text-center text-sm font-semibold text-regime-blue-dark sm:grid-cols-3 sm:text-left">
+            <p><span className="text-regime-red">2015</span> · Incorporated</p>
+            <p><span className="text-regime-red">2017</span> · Operations commenced</p>
+            <p><span className="text-regime-red">Imo State</span> · Statewide service coverage</p>
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- */}
-        {/* 3. SAFETY FIRST — immediately after About Regime           */}
-        {/* ---------------------------------------------------------- */}
-        <section
-          id="safety-first"
-          className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-16"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="regime-eyebrow">Safety First</p>
-
-              <h2 className="regime-heading text-2xl sm:text-3xl">
-                Safe, Dependable Energy for Every Home and Business
-              </h2>
-
-              <p className="regime-lead mt-4">
-                Gas safety starts with awareness. We educate every customer on
-                responsible LPG handling, storage, transportation, installation
-                and usage — because safe gas is dependable gas. Our team and
-                safety assistant are always available to answer your questions.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {[
-                {
-                  title: "Safe Gas Handling",
-                  text:
-                    "Trained personnel follow strict procedures when filling, decanting and dispensing LPG, so every cylinder leaves our plants safely.",
-                },
-                {
-                  title: "Proper Storage",
-                  text:
-                    "Cylinders should be stored upright, in a well-ventilated space, away from heat and direct sunlight. Our team can advise you on the safest setup.",
-                },
-                {
-                  title: "Careful Transportation",
-                  text:
-                    "Our delivery crews secure cylinders properly and handle every unit with care from branch to doorstep.",
-                },
-                {
-                  title: "Correct Installation & Usage",
-                  text:
-                    "Regulators, hoses and clips should be fitted correctly and checked regularly. Ask us — we guide you before and after every installation.",
-                },
-              ].map((card) => (
-                <div key={card.title} className="regime-mvp-card">
-                  <span
-                    aria-hidden="true"
-                    className="regime-icon-chip regime-icon-red mt-0.5 h-10 w-10 text-sm"
-                  >
-                    🛡
-                  </span>
-
-                  <div className="min-w-0">
-                    <h3 className="text-base font-extrabold tracking-tight text-regime-blue-dark">
-                      {card.title}
-                    </h3>
-
-                    <p className="mt-1.5 text-sm font-semibold leading-7 text-gray-700">
-                      {card.text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------------- */}
         {/* 4. WHAT WE DO — four unified category cards                */}
         {/* ---------------------------------------------------------- */}
         <section
@@ -378,13 +217,11 @@ export default async function Home() {
               <p className="regime-eyebrow justify-center">What We Do</p>
 
               <h2 className="regime-heading text-3xl sm:text-4xl">
-                Powering Lives. Delivering Energy. Driving Progress.
+                LPG Products and Services for Homes and Businesses
               </h2>
 
               <p className="regime-lead mt-4">
-                Everything Regime Energy Services offers, in one place. Choose
-                a category below to explore our products, services, maintenance
-                and repairs, or consultation options.
+                Find the products, services and support available from Regime Energy Services. Choose a category to view details and make an enquiry.
               </p>
             </div>
 
@@ -482,6 +319,165 @@ export default async function Home() {
         </section>
 
         {/* ---------------------------------------------------------- */}
+        {/* 2. ABOUT REGIME — immediately after the hero               */}
+        {/* ---------------------------------------------------------- */}
+        <section id="about" className="bg-gray-50 px-4 py-12 sm:px-6 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div className="regime-image overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
+                {aboutMilestone?.image_url ? (
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src={aboutMilestone.image_url}
+                      alt={
+                        aboutMilestone.alt_text ||
+                        "Regime Energy Services milestone"
+                      }
+                      fill
+                      quality={85}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : mediaList.length > 0 ? (
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src={mediaList[0].image_url}
+                      alt={
+                        mediaList[0].alt_text ||
+                        mediaList[0].title ||
+                        "Regime Energy Services operations"
+                      }
+                      fill
+                      quality={85}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-[4/3] w-full items-center justify-center bg-regime-blue/5">
+                    <p className="text-lg font-bold text-regime-blue">
+                      Regime Energy Services
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p className="regime-eyebrow">About Regime</p>
+
+                <h2 className="regime-heading text-3xl sm:text-4xl">
+                  An Established Downstream LPG Business
+                </h2>
+
+                <p className="regime-lead mt-4">
+                  Regime Energy Services Limited was incorporated in 2015 and commenced operations in 2017. We make LPG and related energy services more accessible to households, commercial establishments and businesses through dependable supply, delivery and customer support.
+                </p>
+
+                <ul className="mt-7 space-y-4">
+                  {[
+                    "Clear refill quantities and customer guidance",
+                    "Safe handling, storage and transport",
+                    "Home and hotel delivery across Imo State",
+                    "Easy ordering and delivery on WhatsApp",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-regime-green/15 text-[11px] font-bold text-regime-green-dark"
+                      >
+                        ✓
+                      </span>
+
+                      <span className="text-sm font-medium text-gray-800">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-9">
+                  <Link
+                    href="/company-history"
+                    className="regime-button-primary"
+                  >
+                    Read More
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- */}
+        {/* 3. SAFETY FIRST — immediately after About Regime           */}
+        {/* ---------------------------------------------------------- */}
+        <section
+          id="safety-first"
+          className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-16"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <p className="regime-eyebrow">Safety First</p>
+
+              <h2 className="regime-heading text-2xl sm:text-3xl">
+                Safety Is Part of Every Service We Deliver
+              </h2>
+
+              <p className="regime-lead mt-4">
+                LPG is flammable and must be handled, stored and used responsibly. We encourage customers to follow equipment instructions, keep cylinders upright in ventilated areas, check connections for leaks safely and seek qualified help when needed.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {[
+                {
+                  title: "Safe Gas Handling",
+                  text:
+                    "LPG handling requires care at every stage. Ask our team about safe cylinder handling and refill procedures.",
+                },
+                {
+                  title: "Proper Storage",
+                  text:
+                    "Cylinders should be stored upright, in a well-ventilated space, away from heat and direct sunlight. Our team can advise you on the safest setup.",
+                },
+                {
+                  title: "Careful Transportation",
+                  text:
+                    "Our delivery crews secure cylinders properly and handle every unit with care from branch to doorstep.",
+                },
+                {
+                  title: "Correct Installation & Usage",
+                  text:
+                    "Regulators, hoses and clips should be fitted correctly and checked regularly. Ask us — we guide you before and after every installation.",
+                },
+              ].map((card) => (
+                <div key={card.title} className="regime-mvp-card">
+                  <span
+                    aria-hidden="true"
+                    className="regime-icon-chip regime-icon-red mt-0.5 h-10 w-10 text-sm"
+                  >
+                    🛡
+                  </span>
+
+                  <div className="min-w-0">
+                    <h3 className="text-base font-extrabold tracking-tight text-regime-blue-dark">
+                      {card.title}
+                    </h3>
+
+                    <p className="mt-1.5 text-sm font-semibold leading-7 text-gray-700">
+                      {card.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- */}
         {/* 5. FEATURED SERVICES — Weighbridge Services ONLY            */}
         {/* ---------------------------------------------------------- */}
         <section
@@ -497,9 +493,7 @@ export default async function Home() {
               </h2>
 
               <p className="regime-lead mt-4">
-                Accurate weighing for vehicles and loads, backed by the same
-                commitment to measurement that goes into every cylinder we
-                fill.
+                Vehicle and load weighing for customers who need a clear record of their gross, tare and net weights.
               </p>
             </div>
 
@@ -507,7 +501,7 @@ export default async function Home() {
               <div className="grid items-center gap-10 p-8 md:grid-cols-2 md:p-12">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-regime-green">
-                    Precise · Certified · Dependable
+                    Vehicle & Load Weighing
                   </p>
 
                   <h3 className="mt-3 text-2xl font-bold md:text-3xl">
@@ -515,17 +509,13 @@ export default async function Home() {
                   </h3>
 
                   <p className="mt-4 max-w-xl text-base leading-8 text-blue-100">
-                    Our weighbridge provides dependable weight verification
-                    for trucks, tankers and bulk loads — trusted by haulage
-                    operators and businesses across the region, and run to
-                    the same honest-measurement standard we apply to every
-                    kilogram of LPG we sell.
+                    Our weighbridge service supports vehicle and load weighing for trucks, tankers and other commercial loads. Contact our team to confirm service availability and operating details before your visit.
                   </p>
 
                   <ul className="mt-6 space-y-3">
                     {[
-                      "Accurate vehicle and load weighing",
-                      "Dependable, honest measurement",
+                      "Vehicle and load weighing",
+                      "Clear weighing records",
                       "Open to hauliers, businesses and individuals",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
@@ -657,52 +647,24 @@ export default async function Home() {
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[
                 {
-                  title: "Industry Experience",
-                  text:
-                    "Operating in the downstream LPG industry since 2015, with the know-how that comes from years of daily plant, delivery and customer work.",
-                  icon: "🏅",
+                  title: "Established Business",
+                  text: "Regime Energy Services was incorporated in 2015 and commenced operations in 2017.",
+                  icon: "01",
                 },
                 {
-                  title: "Reliable Products & Services",
-                  text:
-                    "Quality LPG products and dependable services, backed by honest measurement — you pay for exactly what your cylinder receives.",
-                  icon: "⚖",
+                  title: "LPG Products & Support",
+                  text: "Explore cylinders, regulators, valves, burners, cookers and related LPG products, with service enquiries handled by our team.",
+                  icon: "02",
                 },
                 {
-                  title: "Commitment to Safety",
-                  text:
-                    "Trained personnel, proper storage, careful transport and customer safety education at every step of the LPG journey.",
-                  icon: "🛡",
-                },
-                {
-                  title: "Customer Support",
-                  text:
-                    "A responsive customer team reachable by phone, WhatsApp and our online safety assistant whenever you need help.",
-                  icon: "💬",
-                },
-                {
-                  title: "Home & Hotel Delivery",
-                  text:
-                    "Doorstep delivery solutions for households, hotels and businesses — scheduled, secure and handled with care.",
-                  icon: "🚚",
-                },
-                {
-                  title: "Professional Operations",
-                  text:
-                    "Own plants, haulage and weighing infrastructure operated to consistent professional standards.",
-                  icon: "🏭",
-                },
-                {
-                  title: "Customer Satisfaction",
-                  text:
-                    "We stand behind every refill, delivery and service call — our reputation is built on customers who come back.",
-                  icon: "🤝",
+                  title: "Convenient Delivery",
+                  text: "Home and hotel delivery options help customers access LPG without visiting a branch for every order.",
+                  icon: "03",
                 },
                 {
                   title: "Coverage Across Imo State",
-                  text:
-                    "Branches in Owerri and service delivery reaching customers across Imo State, wherever you are.",
-                  icon: "📍",
+                  text: "Our branches are physical service points, while our delivery and support coverage extends across Imo State.",
+                  icon: "04",
                 },
               ].map((item, index) => (
                 <article key={item.title} className="regime-reason-card">
@@ -744,9 +706,7 @@ export default async function Home() {
               </h2>
 
               <p className="regime-lead mx-auto mt-5 max-w-2xl">
-                Gas plant operations, filling, product handling, haulage and
-                delivery, and the customer service team at work across Imo
-                State.
+                A look at Regime Energy Services locations, products and day-to-day operations across Imo State.
               </p>
             </div>
 
