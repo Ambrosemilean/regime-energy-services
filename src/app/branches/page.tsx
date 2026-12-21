@@ -11,9 +11,9 @@ import ScrollRow from "@/components/scroll-row";
 
 export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
-  title: "Our Branches — Gas Plants in Owerri",
+  title: "Our Branches — Regime Energy Services in Imo State",
   description:
-    "Find Regime Energy Services branch locations in Owerri, Imo State. Call, WhatsApp or get directions to your nearest Regime Gas branch.",
+    "Find Regime Energy Services branch locations in Imo State. View branch details, call the team or get directions.",
   path: "/branches",
 });
 
@@ -51,11 +51,7 @@ export default async function BranchesPage() {
   );
 
   // Coordinated pastel rotation for branch/location cards.
-  const BRANCH_CARD_ROTATION = [
-    "regime-card-blue",
-    "regime-card-gold",
-    "regime-card-sky",
-  ] as const;
+  const BRANCH_CARD_ROTATION = ["regime-card"] as const;
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -93,7 +89,7 @@ export default async function BranchesPage() {
                 Explore Our Locations
               </p>
               <h2 className="mt-2 text-3xl font-bold text-gray-900">
-                Branches Across Nigeria
+                Our Branch Locations in Imo State
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-gray-600">
                 Select a pin to view branch details, contact the team, or open directions.
