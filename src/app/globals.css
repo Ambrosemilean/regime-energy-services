@@ -1142,3 +1142,22 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Regime design-system refinements */
+:root {
+  --regime-blue: #1d5ca8;
+  --regime-blue-dark: #12366a;
+  --regime-red: #d93636;
+  --regime-yellow: #e5ad43;
+  --regime-green: #a8c825;
+  --regime-green-dark: #829d18;
+  --regime-surface: #f7f9fc;
+}
+.regime-lead { max-width: 68ch; line-height: 1.75; }
+.regime-card { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 8px 28px rgba(18,54,106,.06); }
+.regime-card:hover { border-color: #b8cce4; box-shadow: 0 14px 34px rgba(18,54,106,.1); }
+:focus-visible { outline: 3px solid rgba(29,92,168,.55); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
