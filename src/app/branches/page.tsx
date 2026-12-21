@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { createPublicClient } from "@/lib/supabase/public";
 import { buildMetadata } from "@/lib/seo";
-import QuickActions from "@/components/whatsapp-actions";
 import BranchWorldMap from "@/components/branch-world-map";
 import TrackedLink from "@/components/analytics/tracked-link";
 import TrackedBranchView from "@/components/analytics/tracked-branch-view";
@@ -82,9 +81,6 @@ export default async function BranchesPage() {
             gas services, customer support, and other energy solutions.
           </p>
 
-          <div className="mt-8">
-            <QuickActions current="branches" />
-          </div>
         </div>
       </section>
 
