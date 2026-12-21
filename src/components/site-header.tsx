@@ -134,13 +134,14 @@ export default async function SiteHeader({
             className="group flex min-w-0 items-center gap-3"
             aria-label={`${companyName} home`}
           >
-            <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-gray-200 transition group-hover:ring-regime-blue/40 sm:h-11 sm:w-11">
+            <span className="relative block h-12 w-16 shrink-0 overflow-hidden bg-white sm:h-14 sm:w-20">
               <Image
                 src={logoUrl ?? "/logo.svg"}
                 alt={`${companyName} logo`}
                 fill
-                sizes="44px"
+                sizes="80px"
                 priority
+                unoptimized
                 className="object-contain"
               />
             </span>
