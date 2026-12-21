@@ -236,19 +236,6 @@ export default async function BranchesPage() {
 
                     {/* Actions */}
                     <div className="relative z-20 mt-7 flex flex-wrap gap-3">
-                      {whatsappNumber && (
-                        <TrackedLink
-                          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                            `Hello ${branch.name} branch, I would like to order gas.`
-                          )}`}
-                          event="whatsapp_click"
-                          label={branch.name}
-                          className="rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
-                        >
-                          Order Gas on WhatsApp
-                        </TrackedLink>
-                      )}
-
                       {branch.phone && (
                         <TrackedLink
                           href={`tel:${phoneNumber}`}
