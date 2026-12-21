@@ -7,7 +7,7 @@ import SiteFooter from "@/components/site-footer";
 
 export const revalidate = 60; // ISR: refresh public data every 60s without a full re-render
 export const metadata = buildMetadata({
-  title: "Our Products — Cylinders, Regulators & LPG Accessories",
+  title: "LPG Products & Equipment — Cylinders, Regulators & LPG Accessories",
   description:
     "Explore cylinders, regulators, valves, burners, cookers, hoses and other LPG accessories available from Regime Energy Services in Owerri.",
   path: "/products",
@@ -75,12 +75,7 @@ export default async function ProductsListPage({
   const productList: ProductCard[] = (products ?? []) as ProductCard[];
 
   // Coordinated pastel card rotation for product cards.
-  const PRODUCT_CARD_ROTATION = [
-    "regime-card-sky",
-    "regime-card-grey",
-    "regime-card-blue",
-    "regime-card-gold",
-  ] as const;
+  const PRODUCT_CARD_ROTATION = ["regime-card"] as const;
 
   function primaryImage(product: ProductCard) {
     const images = Array.isArray(product.product_images)
