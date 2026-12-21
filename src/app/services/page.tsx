@@ -55,12 +55,7 @@ export default async function ServicesListPage({
   const serviceList = services ?? [];
 
   // Coordinated pastel card rotation — adjacent cards never share a colour.
-  const CARD_ROTATION = [
-    "regime-card-blue",
-    "regime-card-gold",
-    "regime-card-sky",
-    "regime-card-grey",
-  ] as const;
+  const CARD_ROTATION = ["regime-card"] as const;
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -78,8 +73,7 @@ export default async function ServicesListPage({
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">
-          Explore the range of services available from Regime
-          Energy Services.
+          Explore LPG supply, delivery, haulage, installation support, consultations, repairs and weighing services available from Regime Energy Services across Imo State.
         </p>
 
       </section>
